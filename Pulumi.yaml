@@ -1,0 +1,23 @@
+name: ${PROJECT}
+runtime: nodejs
+description: ${DESCRIPTION}
+
+template:
+  displayName: "AWS S3 Static Site (TypeScript)"
+  description: "Provision a versioned, encrypted S3 bucket configured for static website hosting on AWS."
+  config:
+    aws:region:
+      description: The AWS region to deploy resources into
+      default: us-west-2
+    bucketNamePrefix:
+      description: Prefix used when generating the S3 bucket name
+      default: my-site
+    indexDocument:
+      description: The index document served for the static website
+      default: index.html
+    enableVersioning:
+      description: Whether to enable object versioning on the bucket
+      default: "true"
+  metadata:
+    category: "infrastructure"
+    cloud: aws
