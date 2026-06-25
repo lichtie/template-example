@@ -18,12 +18,12 @@ from it through the **New Project** wizard in the Pulumi Cloud console or via
 These are declared under `template.config` in [`Pulumi.yaml`](./Pulumi.yaml) and are
 prompted for when a user instantiates the template:
 
-| Config key          | Description                                   | Default      |
-| ------------------- | --------------------------------------------- | ------------ |
-| `aws:region`        | AWS region to deploy into                     | `us-west-2`  |
-| `bucketNamePrefix`  | Prefix used to generate the bucket name       | `my-site`    |
-| `indexDocument`     | Index document served for the site            | `index.html` |
-| `enableVersioning`  | Whether to enable object versioning           | `true`       |
+| Config key         | Description                             | Default      |
+| ------------------ | --------------------------------------- | ------------ |
+| `aws:region`       | AWS region to deploy into               | `us-west-2`  |
+| `bucketNamePrefix` | Prefix used to generate the bucket name | `my-site`    |
+| `indexDocument`    | Index document served for the site      | `index.html` |
+| `enableVersioning` | Whether to enable object versioning     | `true`       |
 
 > `${PROJECT}` and `${DESCRIPTION}` in `Pulumi.yaml` and `package.json` are placeholders
 > that Pulumi substitutes with the user's chosen project name and description at
@@ -63,7 +63,7 @@ separate repo connection.
 
 ```bash
 # From anywhere, point at the template directory:
-pulumi template publish ./template-example \
+pulumi template publish . \
   --name aws-s3-static-site \
   --version 1.0.0
 ```
@@ -75,7 +75,7 @@ pulumi template publish ./template-example \
 To publish a new version later, bump `--version` and run the command again:
 
 ```bash
-pulumi template publish ./template-example --name aws-s3-static-site --version 1.1.0
+pulumi template publish . --name aws-s3-static-site --version 1.1.0
 ```
 
 Once published, it appears under your organization's templates and can be used with:

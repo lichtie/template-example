@@ -3,7 +3,7 @@ runtime: nodejs
 description: ${DESCRIPTION}
 
 template:
-  displayName: "AWS S3 Static Site (TypeScript)"
+  # displayName: "AWS S3 Static Site (TypeScript)"
   description: "Provision a versioned, encrypted S3 bucket configured for static website hosting on AWS."
   config:
     aws:region:
